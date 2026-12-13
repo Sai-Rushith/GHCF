@@ -1,0 +1,20 @@
+$kind: http-request
+name: Remove Cart Item
+method: DELETE
+url: '{{base_url}}/api/cart/remove/{{cart_item_id}}'
+order: 4000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Item removed from cart", function () {
+        const json = pm.response.json();
+        pm.expect(json.success).to.be.true;
+        pm.expect(json.message).to.equal("Item removed");
+      });

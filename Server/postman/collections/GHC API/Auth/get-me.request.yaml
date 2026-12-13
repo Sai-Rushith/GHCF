@@ -1,0 +1,21 @@
+$kind: http-request
+name: Get Me
+method: GET
+url: '{{base_url}}/api/auth/me'
+order: 4000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Returns current user", function () {
+        const json = pm.response.json();
+        pm.expect(json.success).to.be.true;
+        pm.expect(json.user).to.be.an("object");
+        pm.expect(json.user).to.not.have.property("password");
+      });

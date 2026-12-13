@@ -1,0 +1,18 @@
+$kind: http-request
+name: Get All Products
+method: GET
+url: '{{base_url}}/api/products'
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Returns array of products", function () {
+        const json = pm.response.json();
+        pm.expect(json.success).to.be.true;
+        pm.expect(json.data).to.be.an("array");
+        pm.expect(json).to.have.property("count");
+      });

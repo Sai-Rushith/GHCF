@@ -1,0 +1,39 @@
+$kind: http-request
+name: Create Product
+method: POST
+url: '{{base_url}}/api/products'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{token}}'
+body:
+  type: json
+  content: |-
+    {
+      "name": "Masala Chai",
+      "description": "Classic Indian spiced tea",
+      "image": "https://example.com/chai.jpg",
+      "category": "{{category_id}}",
+      "variants": [
+        { "name": "Small", "price": 30 },
+        { "name": "Large", "price": 50 }
+      ],
+      "bestseller": true,
+      "outletAvailability": [
+        { "outlet": "{{outlet_id}}", "available": true }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 201", function () {
+        pm.response.to.have.status(201);
+      });
+      pm.test("Product created and ID saved", function () {
+        const json = pm.response.json();
+        pm.expect(json.success).to.be.true;
+        pm.environment.set("product_id", json.data._id);
+      });

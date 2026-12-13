@@ -1,0 +1,32 @@
+$kind: http-request
+name: Create Outlet
+method: POST
+url: '{{base_url}}/api/outlets'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{token}}'
+body:
+  type: json
+  content: |-
+    {
+      "name": "GHC Main Branch",
+      "city": "Mumbai",
+      "address": "123 Main Street, Andheri West",
+      "phone": "9876543210",
+      "openingHours": "10:00 AM - 11:00 PM"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 201", function () {
+        pm.response.to.have.status(201);
+      });
+      pm.test("Outlet created and ID saved", function () {
+        const json = pm.response.json();
+        pm.expect(json.success).to.be.true;
+        pm.environment.set("outlet_id", json.data._id);
+      });

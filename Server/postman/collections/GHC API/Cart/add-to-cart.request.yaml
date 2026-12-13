@@ -1,0 +1,32 @@
+$kind: http-request
+name: Add to Cart
+method: POST
+url: '{{base_url}}/api/cart/add'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: 'Bearer {{token}}'
+body:
+  type: json
+  content: |-
+    {
+      "productId": "{{product_id}}",
+      "variantLabel": "Small",
+      "quantity": 2
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Item added to cart", function () {
+        const json = pm.response.json();
+        pm.expect(json.success).to.be.true;
+        pm.expect(json.data.items).to.be.an("array").that.is.not.empty;
+        const item = json.data.items[0];
+        pm.environment.set("cart_item_id", item._id);
+      });

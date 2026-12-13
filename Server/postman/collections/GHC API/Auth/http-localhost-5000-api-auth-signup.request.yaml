@@ -1,0 +1,19 @@
+$kind: http-request
+name: http://localhost:5000/api/auth/signup
+description: ""
+url: http://localhost:5000/api/auth/signup
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Test User\",\r
+
+    \  \"email\": \"testuser2026@example.com\",\r
+
+    \  \"phone\": \"9988776655\",\r
+
+    \  \"password\": \"Test@12345\"\r
+
+    }"
+order: 5000

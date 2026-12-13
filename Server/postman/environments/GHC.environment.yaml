@@ -1,0 +1,16 @@
+name: GHC Environment
+values:
+  - key: base_url
+    value: 'http://localhost:5000'
+  - key: token
+    value: ''
+  - key: category_id
+    value: ''
+  - key: product_id
+    value: ''
+  - key: outlet_id
+    value: ''
+  - key: order_id
+    value: ''
+  - key: cart_item_id
+    value: ''

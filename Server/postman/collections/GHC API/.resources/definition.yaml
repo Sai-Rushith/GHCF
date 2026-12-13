@@ -1,0 +1,3 @@
+$kind: collection
+name: GHC API
+description: 'Full API collection for GHC backend — Auth, Categories, Products, Cart, Orders, Outlets, Admin.'

@@ -1,0 +1,21 @@
+$kind: http-request
+name: Get My Orders
+method: GET
+url: '{{base_url}}/api/orders/my-orders'
+order: 2000
+headers:
+  - key: Authorization
+    value: 'Bearer {{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Returns orders array", function () {
+        const json = pm.response.json();
+        pm.expect(json.success).to.be.true;
+        pm.expect(json.data).to.be.an("array");
+        pm.expect(json).to.have.property("count");
+      });
